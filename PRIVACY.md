@@ -24,6 +24,10 @@ When you use the App, you may enter:
 
 This data, transfer history, and queued transfer information are stored locally. The Android DataStore settings file is encrypted with AES-GCM using a key held by Android Keystore. Existing settings are migrated when first accessed. The key does not require biometric authentication, so background transfers can run. App backups and device-to-device transfer of this data are disabled.
 
+## Temporary upload copies
+
+When a shared file has no persistent Android read permission, the App first stores a working copy in its private storage so an accepted upload can survive a restart. This uses additional device storage. The copy is deleted when the queued upload is completed or removed. Unqueued copies left by interrupted preparation are cleaned up after 24 hours when another upload is prepared. Working copies are protected by Android app-private storage; the AES-GCM encryption described above applies to the settings file.
+
 ## Network Communication
 
 The App connects directly to the SMB servers you configure. This is required to upload files and perform optional diagnostics. The App does not route this traffic through any developer servers.

@@ -34,6 +34,8 @@
 <p>21drive ist kostenlos und enth&#228;lt keine In-App-K&#228;ufe. Die aktuelle App &#252;bertr&#228;gt keine personenbezogenen Daten an den Entwickler. Dateien werden direkt an die von dir eingerichteten SMB-Server &#252;bertragen.</p>
 <h3>Lokale Daten und Sicherheit</h3>
 <p>Serveradressen, Benutzernamen, Passw&#246;rter, Zielordner, Synchronisierungseinstellungen, &#220;bertragungsverlauf und ausstehende Auftr&#228;ge bleiben auf deinem Ger&#228;t. Die Einstellungsdatei wird mit AES-GCM verschl&#252;sselt. Der Schl&#252;ssel liegt in Android Keystore. Vorhandene Einstellungen werden beim ersten Zugriff &#252;bernommen und verschl&#252;sselt. F&#252;r &#220;bertragungen im Hintergrund ist keine biometrische Freigabe erforderlich. App-Backups und Ger&#228;te&#252;bertragung dieser Daten sind deaktiviert.</p>
+<h3>Vor&#252;bergehende Arbeitskopien</h3>
+<p>Wenn f&#252;r eine geteilte Datei keine dauerhafte Android-Lesefreigabe vorliegt, speichert die App zun&#228;chst eine Arbeitskopie im privaten App-Speicher, damit ein angenommener Upload einen Neustart &#252;berstehen kann. Daf&#252;r wird zus&#228;tzlicher Ger&#228;tespeicher ben&#246;tigt. Die Kopie wird gel&#246;scht, wenn der Auftrag abgeschlossen oder entfernt wird. Nicht eingereihte Kopien aus einer unterbrochenen Vorbereitung werden nach 24 Stunden beim Vorbereiten eines weiteren Uploads bereinigt. Arbeitskopien sind durch den privaten Android-App-Speicher gesch&#252;tzt; die oben beschriebene AES-GCM-Verschl&#252;sselung betrifft die Einstellungsdatei.</p>
 <h3>Netzwerk und Dateien</h3>
 <p>Die App verbindet sich mit deinen SMB-Servern und kann im lokalen Netzwerk nach Servern suchen. Der Schutz der Netzwerkverbindung h&#228;ngt auch von deinem Server und dessen SMB-Einstellungen ab. Die App verwendet Dateien und Ordner, die du &#252;ber Android ausw&#228;hlst oder mit der App teilst.</p>
 <h3>Berechtigungen</h3>
@@ -69,6 +71,8 @@
 <li>Target folders and sync settings</li>
 </ul>
 <p>This data, transfer history, and queued transfer information are stored locally. The Android DataStore settings file is encrypted with AES-GCM using a key held by Android Keystore. Existing settings are migrated when first accessed. The key does not require biometric authentication, so background transfers can run. App backups and device-to-device transfer of this data are disabled.</p>
+<h3>Temporary upload copies</h3>
+<p>When a shared file has no persistent Android read permission, the App first stores a working copy in its private storage so an accepted upload can survive a restart. This uses additional device storage. The copy is deleted when the queued upload is completed or removed. Unqueued copies left by interrupted preparation are cleaned up after 24 hours when another upload is prepared. Working copies are protected by Android app-private storage; the AES-GCM encryption described above applies to the settings file.</p>
 <h3>Network Communication</h3>
 <p>The App connects directly to the SMB servers you configure. This is required to upload files and perform optional diagnostics. The App does not route this traffic through any developer servers.</p>
 <h3>Diagnostics and Logs</h3>

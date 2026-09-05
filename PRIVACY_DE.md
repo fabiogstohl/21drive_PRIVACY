@@ -6,6 +6,9 @@ Stand: 5. September 2026
 ## Lokale Daten und Sicherheit
 Serveradressen, Benutzernamen, Passwörter, Zielordner, Synchronisierungseinstellungen, Übertragungsverlauf und ausstehende Aufträge bleiben auf deinem Gerät. Die Einstellungsdatei wird mit AES-GCM verschlüsselt. Der Schlüssel liegt in Android Keystore. Vorhandene Einstellungen werden beim ersten Zugriff übernommen und verschlüsselt. Für Übertragungen im Hintergrund ist keine biometrische Freigabe erforderlich. App-Backups und Geräteübertragung dieser Daten sind deaktiviert.
 
+## Vorübergehende Arbeitskopien
+Wenn für eine geteilte Datei keine dauerhafte Android-Lesefreigabe vorliegt, speichert die App zunächst eine Arbeitskopie im privaten App-Speicher, damit ein angenommener Upload einen Neustart überstehen kann. Dafür wird zusätzlicher Gerätespeicher benötigt. Die Kopie wird gelöscht, wenn der Auftrag abgeschlossen oder entfernt wird. Nicht eingereihte Kopien aus einer unterbrochenen Vorbereitung werden nach 24 Stunden beim Vorbereiten eines weiteren Uploads bereinigt. Arbeitskopien sind durch den privaten Android-App-Speicher geschützt; die oben beschriebene AES-GCM-Verschlüsselung betrifft die Einstellungsdatei.
+
 ## Netzwerk und Dateien
 Die App verbindet sich mit deinen SMB-Servern und kann im lokalen Netzwerk nach Servern suchen. Der Schutz der Netzwerkverbindung hängt auch von deinem Server und dessen SMB-Einstellungen ab. Die App verwendet Dateien und Ordner, die du über Android auswählst oder mit der App teilst.
 
